@@ -1,4 +1,6 @@
-using APBD_Cw8;
+//using APBD_Cw8;
+
+using APBD_Cw8.Models;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<DatabaseContext>(opt =>
+builder.Services.AddDbContext<HospitalDbContext>(opt =>
 {
     opt.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
 });
